@@ -1,0 +1,132 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqckhiya8cedb"]
+
+[ext_resource type="PackedScene" uid="uid://yxv330k8u3mf" path="res://texture_button.tscn" id="1_1oj5k"]
+[ext_resource type="Script" uid="uid://b02jyd4ltc8ae" path="res://main_game.gd" id="1_yx7mw"]
+[ext_resource type="Texture2D" uid="uid://btllix1gcjxo1" path="res://empty.png" id="3_ykeeq"]
+
+[sub_resource type="FontFile" id="FontFile_6bm6p"]
+cache/0/150/0/ascent = 0.0
+cache/0/150/0/descent = 0.0
+cache/0/150/0/underline_position = 0.0
+cache/0/150/0/underline_thickness = 0.0
+cache/0/150/0/scale = 1.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_dugkq"]
+font = SubResource("FontFile_6bm6p")
+font_size = 150
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MainGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yx7mw")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.0
+offset_top = -304.0
+offset_right = 304.0
+offset_bottom = 304.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="TextureButton" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="TextureButton2" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="TextureButton3" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="TextureButton4" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="TextureButton5" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="TextureButton6" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="TextureButton7" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="TextureButton8" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="TextureButton9" parent="GridContainer" instance=ExtResource("1_1oj5k")]
+layout_mode = 2
+
+[node name="EndScreen" type="TextureRect" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.823529)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ykeeq")
+
+[node name="WinLabel" type="Label" parent="EndScreen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -300.0
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "XOWIN"
+label_settings = SubResource("LabelSettings_dugkq")
+
+[node name="RestartButton" type="Button" parent="EndScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "RESTART"
+
+[node name="TurnLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 30.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "TURN:  X"
+horizontal_alignment = 1
+
+[connection signal="button_down" from="EndScreen/RestartButton" to="." method="_on_button_button_down"]

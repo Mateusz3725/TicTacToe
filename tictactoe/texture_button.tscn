@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://yxv330k8u3mf"]
+
+[ext_resource type="Texture2D" uid="uid://btllix1gcjxo1" path="res://empty.png" id="1_whc82"]
+[ext_resource type="Texture2D" uid="uid://btfglrchl4rk2" path="res://cross.png" id="2_k0ycu"]
+[ext_resource type="Script" uid="uid://dfkqlyjr3fxf1" path="res://texture_button.gd" id="3_k0ycu"]
+
+[node name="TextureButton" type="TextureButton"]
+offset_right = 40.0
+offset_bottom = 40.0
+toggle_mode = true
+texture_normal = ExtResource("1_whc82")
+texture_pressed = ExtResource("2_k0ycu")
+script = ExtResource("3_k0ycu")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
